@@ -1,0 +1,58 @@
+[
+    {
+        "name": "Ivan",
+        "id":44,
+        "email": "ivants@xchange.bg",
+        "register": "data=eyJ1c2VyIjp7ImlkIjo0NCwiZW1haWwiOiJpdmFudHNAeGNoYW5nZS5iZyIsImxvY2FsZSI6ImVuIiwicHJlZmVyZW5jZUN1cnJlbmN5Ijp7ImlkIjoxLCJuYW1lIjoiRXVybyIsInN5bWJvbCI6IkVVUiJ9LCJ3YWxsZXRzIjpbeyJiYWxhbmNlIjoiMC4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6MywibmFtZSI6IkJpdGNvaW4iLCJzeW1ib2wiOiJCVEMifX0seyJiYWxhbmNlIjoiMS4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjEuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6NCwibmFtZSI6IkV0aGVyZXVtIiwic3ltYm9sIjoiRVRIIn19LHsiYmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJhdmFpbGFibEJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiY3VycmVuY3kiOnsiaWQiOjUsIm5hbWUiOiJMaXRlY29pbiIsInN5bWJvbCI6IkxUQyJ9fSx7ImJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiYXZhaWxhYmxCYWxhbmNlIjoiMC4wMDAwMDAwMCIsImN1cnJlbmN5Ijp7ImlkIjoyNywibmFtZSI6IkFyYml0cnVtIiwic3ltYm9sIjoiQVJCIn19LHsiYmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJhdmFpbGFibEJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiY3VycmVuY3kiOnsiaWQiOjI2LCJuYW1lIjoiQ2hhbmdlIiwic3ltYm9sIjoiQ0hBTkdFIn19XX19&signature=2a38c7d419af0fe4914a27c9568f551ad07a9adeb26889462a02d5a5b8ea40d6",
+        "active":true
+    },
+    {
+        "name": "Nick",
+        "id":4,
+        "email": "nick@xchange.bg",
+        "register":"data=eyJ1c2VyIjp7ImlkIjo1MCwiZW1haWwiOiJuaWNrQHhjaGFuZ2UuYmciLCJwcmVmZXJlbmNlQ3VycmVuY3kiOnsiaWQiOjEsIm5hbWUiOiJFdXJvIiwic3ltYm9sIjoiRVVSIn0sIndhbGxldHMiOlt7ImJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiYXZhaWxhYmxCYWxhbmNlIjoiMC4wMDAwMDAwMCIsImN1cnJlbmN5Ijp7ImlkIjozLCJuYW1lIjoiQml0Y29pbiIsInN5bWJvbCI6IkJUQyJ9fSx7ImJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiYXZhaWxhYmxCYWxhbmNlIjoiMC4wMDAwMDAwMCIsImN1cnJlbmN5Ijp7ImlkIjo0LCJuYW1lIjoiRXRoZXJldW0iLCJzeW1ib2wiOiJFVEgifX0seyJiYWxhbmNlIjoiMC4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6NSwibmFtZSI6IkxpdGVjb2luIiwic3ltYm9sIjoiTFRDIn19LHsiYmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJhdmFpbGFibEJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiY3VycmVuY3kiOnsiaWQiOjI3LCJuYW1lIjoiQXJiaXRydW0iLCJzeW1ib2wiOiJBUkIifX0seyJiYWxhbmNlIjoiMC4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6MjYsIm5hbWUiOiJDaGFuZ2UiLCJzeW1ib2wiOiJDSEFOR0UifX1dfX0=&signature=3b1e91f431b686a874a631b1c4df49de795677764d03ab8229d7b137142d22d4",
+        "active":true
+    },
+    {
+        "name": "Georgi",
+        "id":45,
+        "email": "gergi.kdv@gmail.com",
+        "register":"",
+        "active":false
+    },
+    {
+        "name": "Lyuba",
+        "id":6,
+        "email": "lyuba@xchange.bg",
+        "register":"",
+        "active":false
+    },
+    {
+        "name": "Marina",
+        "id":5,
+        "email": "marina@xchange.bg",
+        "register":"",
+        "active":false
+    },
+    {
+        "name": "Toma",
+        "id":3,
+        "email": "toma@changex.io",
+        "register":"",
+        "active":false
+    },
+    {
+        "name": "Petya",
+        "id":2,
+        "email": "petya@changex.io",
+        "register":"",
+        "active":false
+    },
+    {
+        "name": "Yana",
+        "id":1,
+        "email": "yana@xchange.bg",
+        "register":"",
+        "active":false
+    }
+]

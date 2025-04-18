@@ -1,0 +1,48 @@
+const [isOpenCalendar, setIsOpenCalendar] = useState(false);
+const [calendarRect, setCalendarRect] = useState<DOMRect | null>(null);
+
+  // Callback ref to capture the PopoverContent when it is mounted
+  const popoverRef = useCallback((node: HTMLDivElement | null) => {
+    if (node !== null && calendarRect === null) {
+      const boundingBox = node.getBoundingClientRect();
+      console.log("Calender added height:", -boundingBox.y); // trash
+      setAddHeight(-boundingBox.y);
+      sendHeightToParent(-boundingBox.y);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isOpenCalendar ) {
+      // console.log("====> Calendar open!");
+    }else {
+      // on closing calendar - clear reactangle
+      // console.log("====> Calendar close");
+      setCalendarRect(null)
+    }
+  }, [isOpenCalendar]);
+
+
+
+/*  // MutationObserver will not be used for now
+     const observer = new MutationObserver(() => {
+    sendHeightToParent(); // Call the height check function
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+*/
+/*
+    // Message listener to receive messages from the parent
+    const messageListener = (event: MessageEvent) => {
+      // Validate the origin to ensure it's from the expected parent
+      const targetOrigin = process.env.extern_url; // Replace with parent domain
+      if (event.origin !== targetOrigin) {
+        console.error("Wrong domain!:", event.origin, targetOrigin, event);
+        return; // Ignore messages from untrusted origins
+      }
+
+      // Handle the received message
+      console.log("Message received: ", event);
+    };
+
+    window.addEventListener("message", messageListener, false);
+*/

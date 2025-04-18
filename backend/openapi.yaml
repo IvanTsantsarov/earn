@@ -1,0 +1,50 @@
+swagger: "2.0"
+info:
+  description: "Earn is a staking platform that provides revenue to the end client by APY plans called profiles.\
+    \ Earn at [https://app.changex.io](https://app.changex.io)"
+  version: "0.6"
+  title: "Earn staking"
+paths:
+  /api/user/register:
+    put:
+      summary: "Register new staking user"
+      description: "Register new upcomming user from third party product (app.changex.io)"
+      operationId: "putUserRegister"
+      consumes:
+      - "multipart/form-data"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "user_id"
+        in: "path"
+        description: "User ID"
+        required: true
+        type: "integer"
+        format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description:  "argument is missing or it's wrong"
+  /api/user/main:
+    get:
+      summary: "Shows main screen"
+      description: "Main screen is a available coins for staking and staking statistics table with stake/unstake buttons."
+      operationId: "getUserMain"
+      consumes:
+      - "multipart/form-data"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "user_id"
+        in: "path"
+        description: "User ID"
+        required: true
+        type: "integer"
+        format: "int64"
+      responses:
+        400:
+          description:  "argument is missing or it's wrong"
+        200:
+          description: "successful operation"
+

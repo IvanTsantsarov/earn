@@ -1,0 +1,18 @@
+Starting Earn Admin panel 0.7...
+Log file:log/users.log
+DB:MySQL Connected.
+Http client on dev.changex.io:443.
+Speedup is ON!
+Using Python 3.10.12 (main, Sep 11 2024, 15:47:36) [GCC 11.4.0]
+User panel running...
+ * Serving Flask app 'server'
+ * Debug mode: off
+Starting Earn Admin panel 0.7...
+Log file:log/users.log
+DB:MySQL Connected.
+Http client on dev.changex.io:443.
+Speedup is ON!
+Using Python 3.10.12 (main, Sep 11 2024, 15:47:36) [GCC 11.4.0]
+User panel running...
+ * Serving Flask app 'server'
+ * Debug mode: off

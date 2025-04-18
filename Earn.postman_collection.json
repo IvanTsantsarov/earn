@@ -1,0 +1,821 @@
+{
+	"info": {
+		"_postman_id": "7b7efb84-f1f4-43cf-87ac-5209cd1b8fd0",
+		"name": "Earn",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33012186",
+		"_collection_link": "https://cloudy-crescent-533969.postman.co/workspace/exchange.bg~e09a33f2-0215-4d06-80e0-643a84b44f12/collection/33012186-7b7efb84-f1f4-43cf-87ac-5209cd1b8fd0?action=share&source=collection_link&creator=33012186"
+	},
+	"item": [
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Update admin token\", function () {",
+									"    pm.collectionVariables.set(\"TOKEN_ADMIN\", pm.response.text());",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "pass",
+								"value": "{{ADMIN_PASS}}",
+								"type": "text"
+							},
+							{
+								"key": "name",
+								"value": "{{ADMIN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/admin/login",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"admin",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/admin/users",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"admin",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Main",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/user/main?user_id=44",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"user",
+								"main"
+							],
+							"query": [
+								{
+									"key": "user_id",
+									"value": "44"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Profiles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/admin/profiles",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"admin",
+								"profiles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stake",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/user/stake?id=1",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"user",
+								"stake"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Profile New",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"abbr\":\"CHANGE\",\n    \"fixed\":1,\n    \"apr\":40.2,\n    \"min\":100,\n    \"redemption\":1,\n    \"maturity\":10,\n    \"penalty\":13.5,\n    \"valid\":1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/admin/profile",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"admin",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Profile Edit",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/admin/profile?id=7&valid=1&min_amount=0.1&apr=6.8&redemption=2",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"admin",
+								"profile"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "7",
+									"description": "profile id"
+								},
+								{
+									"key": "valid",
+									"value": "1"
+								},
+								{
+									"key": "min_amount",
+									"value": "0.1"
+								},
+								{
+									"key": "apr",
+									"value": "6.8"
+								},
+								{
+									"key": "redemption",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/admin/transactions?from=02.10.24",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"admin",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "02.10.24"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stats Coins",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/stats/coins",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"stats",
+								"coins"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stats Coin",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_ADMIN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{ADMIN_PANEL_PORT}}/admin/stats/coin?mode=0&abbr=CHANGE&profile=0&period=year&offset=1",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{ADMIN_PANEL_PORT}}",
+							"path": [
+								"admin",
+								"stats",
+								"coin"
+							],
+							"query": [
+								{
+									"key": "mode",
+									"value": "0"
+								},
+								{
+									"key": "abbr",
+									"value": "CHANGE"
+								},
+								{
+									"key": "profile",
+									"value": "0"
+								},
+								{
+									"key": "period",
+									"value": "year"
+								},
+								{
+									"key": "offset",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Update user token\", function () {",
+									"    pm.collectionVariables.set(\"TOKEN_USER\", pm.response.text());",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{USER_PANEL_PORT}}/api/user/register?data=eyJ1c2VyIjp7ImlkIjo0NCwiZW1haWwiOiJpdmFudHNAeGNoYW5nZS5iZyIsImxvY2FsZSI6ImVuIiwicHJlZmVyZW5jZUN1cnJlbmN5Ijp7ImlkIjoxLCJuYW1lIjoiRXVybyIsInN5bWJvbCI6IkVVUiJ9LCJ3YWxsZXRzIjpbeyJiYWxhbmNlIjoiMC4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6MywibmFtZSI6IkJpdGNvaW4iLCJzeW1ib2wiOiJCVEMifX0seyJiYWxhbmNlIjoiMS4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjEuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6NCwibmFtZSI6IkV0aGVyZXVtIiwic3ltYm9sIjoiRVRIIn19LHsiYmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJhdmFpbGFibEJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiY3VycmVuY3kiOnsiaWQiOjUsIm5hbWUiOiJMaXRlY29pbiIsInN5bWJvbCI6IkxUQyJ9fSx7ImJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiYXZhaWxhYmxCYWxhbmNlIjoiMC4wMDAwMDAwMCIsImN1cnJlbmN5Ijp7ImlkIjoyNywibmFtZSI6IkFyYml0cnVtIiwic3ltYm9sIjoiQVJCIn19LHsiYmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJhdmFpbGFibEJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiY3VycmVuY3kiOnsiaWQiOjI2LCJuYW1lIjoiQ2hhbmdlIiwic3ltYm9sIjoiQ0hBTkdFIn19XX19&signature=2a38c7d419af0fe4914a27c9568f551ad07a9adeb26889462a02d5a5b8ea40d6",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{USER_PANEL_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"register"
+							],
+							"query": [
+								{
+									"key": "data",
+									"value": "eyJ1c2VyIjp7ImlkIjo0NCwiZW1haWwiOiJpdmFudHNAeGNoYW5nZS5iZyIsImxvY2FsZSI6ImVuIiwicHJlZmVyZW5jZUN1cnJlbmN5Ijp7ImlkIjoxLCJuYW1lIjoiRXVybyIsInN5bWJvbCI6IkVVUiJ9LCJ3YWxsZXRzIjpbeyJiYWxhbmNlIjoiMC4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6MywibmFtZSI6IkJpdGNvaW4iLCJzeW1ib2wiOiJCVEMifX0seyJiYWxhbmNlIjoiMS4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjEuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6NCwibmFtZSI6IkV0aGVyZXVtIiwic3ltYm9sIjoiRVRIIn19LHsiYmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJhdmFpbGFibEJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiY3VycmVuY3kiOnsiaWQiOjUsIm5hbWUiOiJMaXRlY29pbiIsInN5bWJvbCI6IkxUQyJ9fSx7ImJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiYXZhaWxhYmxCYWxhbmNlIjoiMC4wMDAwMDAwMCIsImN1cnJlbmN5Ijp7ImlkIjoyNywibmFtZSI6IkFyYml0cnVtIiwic3ltYm9sIjoiQVJCIn19LHsiYmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJhdmFpbGFibEJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiY3VycmVuY3kiOnsiaWQiOjI2LCJuYW1lIjoiQ2hhbmdlIiwic3ltYm9sIjoiQ0hBTkdFIn19XX19",
+									"description": "json object->encode(base64)"
+								},
+								{
+									"key": "signature",
+									"value": "2a38c7d419af0fe4914a27c9568f551ad07a9adeb26889462a02d5a5b8ea40d6",
+									"description": "concat( data, secret) -> encode( 'sha256') -> hex"
+								},
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Main",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{USER_PANEL_PORT}}/api/user/main",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{USER_PANEL_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"main"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{SERVER_PORT}}/api/user/update",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{SERVER_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Docs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{SERVER_PORT}}/docs",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{SERVER_PORT}}",
+							"path": [
+								"docs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Profiles list",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{USER_PANEL_PORT}}/api/user/stake/profiles?coin_id=2",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{USER_PANEL_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"stake",
+								"profiles"
+							],
+							"query": [
+								{
+									"key": "coin_id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stakes list",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{USER_PANEL_PORT}}/api/user/stakes?coin_id=2",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{USER_PANEL_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"stakes"
+							],
+							"query": [
+								{
+									"key": "coin_id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stake",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{USER_PANEL_PORT}}/api/user/stake?stake_id=1",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{USER_PANEL_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"stake"
+							],
+							"query": [
+								{
+									"key": "stake_id",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Must be called when user confirmed a stake\n\nExample:\n\nhttp://:>/api/user/stake?user_id=&profile_id=&amount=\n\nReturns:\n\njson {'error':'ok'} or different from 'ok' if error"
+					},
+					"response": []
+				},
+				{
+					"name": "Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{USER_PANEL_PORT}}/api/user/transactions?abbr=CHANGE&kind=0&start=23.11.12&end=14.02.26&offset=0&limit=100",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{USER_PANEL_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "abbr",
+									"value": "CHANGE"
+								},
+								{
+									"key": "kind",
+									"value": "0"
+								},
+								{
+									"key": "start",
+									"value": "23.11.12"
+								},
+								{
+									"key": "end",
+									"value": "14.02.26"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "100"
+								}
+							]
+						},
+						"description": "Must be called when user confirmed a stake\n\nExample:\n\nhttp://:>/api/user/stake?user_id=&profile_id=&amount=\n\nReturns:\n\njson {'error':'ok'} or different from 'ok' if error"
+					},
+					"response": []
+				},
+				{
+					"name": "Stake",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{USER_PANEL_PORT}}/api/user/stake?profile_id=7&amount=2300",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{USER_PANEL_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"stake"
+							],
+							"query": [
+								{
+									"key": "profile_id",
+									"value": "7"
+								},
+								{
+									"key": "amount",
+									"value": "2300"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unstake",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "token",
+								"value": "{{TOKEN_USER}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{USER_PANEL_PORT}}/api/user/unstake?stake_id=4&amount=6003.535280432851",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{USER_PANEL_PORT}}",
+							"path": [
+								"api",
+								"user",
+								"unstake"
+							],
+							"query": [
+								{
+									"key": "stake_id",
+									"value": "4"
+								},
+								{
+									"key": "amount",
+									"value": "6003.535280432851"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Debug",
+			"item": [
+				{
+					"name": "Init",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{SERVER_PORT}}/api/dbg/init",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{SERVER_PORT}}",
+							"path": [
+								"api",
+								"dbg",
+								"init"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{SERVER_URL}}:{{SERVER_PORT}}/api/dbg/generate?stakes=5&transactions=5",
+							"host": [
+								"{{SERVER_URL}}"
+							],
+							"port": "{{SERVER_PORT}}",
+							"path": [
+								"api",
+								"dbg",
+								"generate"
+							],
+							"query": [
+								{
+									"key": "stakes",
+									"value": "5"
+								},
+								{
+									"key": "transactions",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "TOKEN_ADMIN",
+			"value": ""
+		},
+		{
+			"key": "TOKEN_USER",
+			"value": ""
+		},
+		{
+			"key": "SERVER_URL",
+			"value": ""
+		},
+		{
+			"key": "SERVER_PORT",
+			"value": ""
+		},
+		{
+			"key": "SERVER_PORT_DBG",
+			"value": ""
+		},
+		{
+			"key": "TOKEN_ADMIN_DBG",
+			"value": ""
+		}
+	]
+}

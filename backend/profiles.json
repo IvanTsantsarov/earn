@@ -1,0 +1,83 @@
+[
+    
+    {
+        "abbr": "CHANGE",
+        "fixed": false,
+        "apr": 10,
+        "maturity": 0,
+        "redemption": 2,
+        "penalty": 0,
+        "min": 20,
+        "valid": true
+    },
+    {
+        "abbr": "HYDRA",
+        "fixed": false,
+        "apr": 5,
+        "maturity": 0,
+        "redemption": 2,
+        "penalty": 20,
+        "min": 1,
+        "valid": true
+    },
+    {
+        "abbr": "ETH",
+        "fixed": false,
+        "apr": 3,
+        "maturity": 0,
+        "redemption": 1,
+        "penalty": 0,
+        "min": 0.05,
+        "valid": true
+    },
+    {
+        "abbr": "USDC",
+        "fixed": false,
+        "apr":1.5,
+        "maturity": 10,
+        "redemption": 2,
+        "penalty": 15,
+        "min": 1,
+        "valid": true
+    },
+    {
+        "abbr": "CHANGE",
+        "fixed": true,
+        "apr":10,
+        "maturity": 1,
+        "redemption": 0,
+        "penalty": 10,
+        "min": 20,
+        "valid": true
+    },
+    {
+        "abbr": "HYDRA",
+        "fixed": true,
+        "apr": 5,
+        "maturity": 2,
+        "redemption": 0,
+        "penalty": 15,
+        "min": 1,
+        "valid": true
+    },
+    {
+        "abbr": "ETH",
+        "fixed": true,
+        "apr": 3,
+        "maturity": 5,
+        "redemption": 0,
+        "penalty": 10,
+        "min": 0.05,
+        "valid": true
+    },
+    {
+        "abbr": "USDC",
+        "fixed": true,
+        "apr": 3.2,
+        "maturity": 30,
+        "redemption": 0,
+        "penalty": 70,
+        "min": 10,
+        "valid": true
+    }
+]

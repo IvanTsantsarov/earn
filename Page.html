@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html width="100%" height="100%">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Earn (localhost)</title>
+        <script>
+            function resizeIframe() {
+                let iframe = document.getElementById("earn_iframe");
+    
+                // Ensure body and html fill the screen
+                document.documentElement.style.width = "100vw";
+                document.documentElement.style.height = "100vh";
+                document.body.style.width = "100vw";
+                //document.body.style.height = "100vh";
+                document.body.style.margin = "0";
+                document.body.style.padding = "0";
+                document.body.style.overflow = "hidden"; // Prevents scrolling
+    
+                // Resize iframe
+                iframe.style.width = "100vw";
+                // iframe.style.height = "100vh";
+                iframe.style.border = "none"; // Remove default border
+                iframe.style.display = "block"; // Remove default inline space
+                iframe.style.position = "absolute"; // Absolute position ensures fullscreen
+                //iframe.style.top = "0";
+                iframe.style.left = "0";
+            }
+    
+            // Ensure script runs after the page loads
+            window.onload = resizeIframe;
+        </script>
+    </head>
+    <body width="100%" height="100%">
+        <p>*** Run Debug backend/panel_user.py and $sudo ./frontend.sh from Earn project folder</p>
+        <iframe id="earn_iframe" src="http://localhost:3000/?data=eyJ1c2VyIjp7ImlkIjo0NCwiZW1haWwiOiJpdmFudHNAeGNoYW5nZS5iZyIsInByZWZlcmVuY2VDdXJyZW5jeSI6eyJpZCI6NTksIm5hbWUiOiJCcml0aXNoIFBvdW5kIFN0ZXJsaW5nIiwic3ltYm9sIjoiR0JQIn0sIndhbGxldHMiOlt7ImJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiYXZhaWxhYmxCYWxhbmNlIjoiMC4wMDAwMDAwMCIsImN1cnJlbmN5Ijp7ImlkIjozLCJuYW1lIjoiQml0Y29pbiIsInN5bWJvbCI6IkJUQyJ9fSx7ImJhbGFuY2UiOiIwLjg3MDAwMDAwIiwiYXZhaWxhYmxCYWxhbmNlIjoiMC44NzAwMDAwMCIsImN1cnJlbmN5Ijp7ImlkIjo0LCJuYW1lIjoiRXRoZXJldW0iLCJzeW1ib2wiOiJFVEgifX0seyJiYWxhbmNlIjoiMC4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6NSwibmFtZSI6IkxpdGVjb2luIiwic3ltYm9sIjoiTFRDIn19LHsiYmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJhdmFpbGFibEJhbGFuY2UiOiIwLjAwMDAwMDAwIiwiY3VycmVuY3kiOnsiaWQiOjI3LCJuYW1lIjoiQXJiaXRydW0iLCJzeW1ib2wiOiJBUkIifX0seyJiYWxhbmNlIjoiMC4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6MjYsIm5hbWUiOiJDaGFuZ2UiLCJzeW1ib2wiOiJDSEFOR0UifX0seyJiYWxhbmNlIjoiMC4wMDAwMDAwMCIsImF2YWlsYWJsQmFsYW5jZSI6IjAuMDAwMDAwMDAiLCJjdXJyZW5jeSI6eyJpZCI6NjQsIm5hbWUiOiJIeWRyYSIsInN5bWJvbCI6IkhZRFJBIn19XX0sInRpbWUiOjE3Mzk0NTk2NTB9&signature=20d7ff861a369f75de18b636c2278336fe8d3a12534e804d437bfc69b67c0802&locale=en" class="w-full bg-transparent overflow-hidden z-20 relative" height="1372">
+        <iframe>
+    </body>
+</html>
